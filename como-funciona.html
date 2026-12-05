@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f8">
+  <meta name="description" content="Conoce el servicio completo: diseño de la tarjeta NFC, configuración del enlace, comprobación y entrega en mano.">
+  <meta name="robots" content="noindex, nofollow">  <title>Cómo funciona · tacto NFC</title>
+  <link rel="icon" href="assets/favicon.svg?v=1796490721" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css?v=1796493400">
+  <script src="assets/js/config.js?v=1796492577" defer></script>
+  <script src="assets/js/app.js?v=1796493400" defer></script>
+</head>
+<body data-static="true" data-page="como-funciona" data-demo="true">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <svg class="svg-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-nfc" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.3"><path d="M9 12a7 7 0 0 1 0 8M15 7a14 14 0 0 1 0 18M21 2a22 22 0 0 1 0 28"/></g><circle cx="5" cy="16" r="1.5" fill="currentColor"/></symbol>
+    <symbol id="i-google" viewBox="0 0 48 48"><path fill="#4285f4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11c-.5 2.5-1.9 4.7-4.1 6.1v5.1h6.6c3.9-3.6 6.1-8.8 6.1-14.9Z"/><path fill="#34a853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.6-5.1c-1.8 1.2-4.1 1.9-6.9 1.9-5.3 0-9.8-3.6-11.4-8.5H5.8v5.3C9.2 39.4 16.1 44 24 44Z"/><path fill="#fbbc05" d="M12.6 27.4a12 12 0 0 1 0-7.7v-5.3H5.8a20 20 0 0 0 0 18.3l6.8-5.3Z"/><path fill="#ea4335" d="M24 11.1c3 0 5.7 1 7.8 3l5.8-5.8A19.6 19.6 0 0 0 24 3C16.1 3 9.2 7.6 5.8 14.4l6.8 5.3c1.6-4.9 6.1-8.6 11.4-8.6Z"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 32 32"><rect x="5" y="5" width="22" height="22" rx="7" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="16" cy="16" r="5.1" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="23" cy="9" r="1.5" fill="currentColor"/></symbol>
+    <symbol id="i-tiktok" viewBox="0 0 32 32"><path fill="currentColor" d="M19 3h4c.5 3.5 2.4 5.6 6 6v4a13 13 0 0 1-6-2v11a8 8 0 1 1-7-8v4a4 4 0 1 0 3 4V3Z"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 32 32"><rect x="3" y="3" width="26" height="26" rx="4" fill="currentColor"/><g fill="#fff"><circle cx="9" cy="10" r="2"/><path d="M7 14h4v11H7zm7 0h4v1.5c1-1.5 3-2 4.5-1.5 2 .5 2.5 2.3 2.5 4.5V25h-4v-6c0-2.5-3-2.5-3 0v6h-4Z"/></g></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 32 32"><path d="m5 27 1.8-6A12 12 0 1 1 11 26Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9c-1.7 0-3 2-2 4.5 1.6 4 4.5 7 8.5 8 2.5.6 4-1.4 3.7-2.4l-3.5-1.8-1.4 1.4c-2.1-.8-3.8-2.5-4.5-4.5l1-1.4L12 9Z" fill="currentColor"/></symbol>
+    <symbol id="i-links" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.3"><path d="m13 19 6-6m-9 5-2 2a4.3 4.3 0 0 0 6 6l5-5a4.3 4.3 0 0 0 0-6m3-1 2-2a4.3 4.3 0 0 0-6-6l-5 5a4.3 4.3 0 0 0 0 6"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-location" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 0 1 14 0Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7Z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  </svg>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="tacto NFC, inicio">
+        <span class="brand-icon"><svg aria-hidden="true"><use href="#i-nfc"/></svg></span>
+        <span data-brand>tacto</span><span class="brand-nfc">NFC</span>
+      </a>
+      <nav class="desktop-nav" aria-label="Navegación principal">
+                <a href="./">Inicio</a>
+                <a href="modelos.html">La colección</a>
+                <a href="personalizadas.html">Personalizadas</a>
+                <a href="como-funciona.html" aria-current="page">Cómo funciona</a>
+                <a href="preguntas.html">Dudas</a>
+              </nav>
+      <a class="button button-small header-contact" href="contacto.html" aria-label="Hablemos de tu tarjeta">
+        <span class="contact-long">Hablemos de tu tarjeta</span><span class="contact-short" aria-hidden="true">Hablemos</span>
+      </a>
+      <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button>
+    </div>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Navegación móvil" hidden>
+            <a href="./">Inicio</a>
+            <a href="modelos.html">La colección</a>
+            <a href="personalizadas.html">Personalizadas</a>
+            <a href="como-funciona.html" aria-current="page">Cómo funciona</a>
+            <a href="preguntas.html">Dudas</a>
+            <a href="contacto.html">Hablemos</a>
+    </nav>
+  </header>
+    <div class="demo-notice"><div class="container"><strong>Vista previa</strong><span>Proyecto en desarrollo. Sin ventas ni solicitudes reales.</span></div></div>
+    <main id="contenido">
+<div class="container breadcrumb"><a href="./">Inicio</a><span aria-hidden="true">/</span><span>Cómo funciona</span></div>
+<section class="section container service" id="servicio" aria-labelledby="service-title"><div class="section-heading"><div><p class="eyebrow">DEL DISEÑO AL PRIMER TOQUE</p><h1 id="service-title">Tú pones la idea.<br>Nosotros la dejamos lista.</h1></div><p>Sin tener que aprender a programar tarjetas.<br> Te acompañamos de principio a fin.</p></div><div class="service-grid"><article><span class="service-icon"><svg><use href="#i-spark"/></svg></span><h3>Elegimos el diseño</h3><p>Partimos de un modelo estándar o creamos una propuesta con tu identidad. Acordamos el precio y los detalles contigo.</p></article><article><span class="service-icon"><svg><use href="#i-links"/></svg></span><h3>Conectamos tu enlace</h3><p>Configuramos la tarjeta para abrir tu destino: reseñas, una red social o una página que reúna tus enlaces.</p></article><article><span class="service-icon"><svg><use href="#i-nfc"/></svg></span><h3>La probamos contigo</h3><p>Acordamos la entrega en mano en Madrid sur, comprobamos cómo funciona y te enseñamos a utilizarla.</p></article></div>
+      <div class="demo-banner"><div><span class="demo-symbol"><svg><use href="#i-nfc"/></svg></span><div><h3>Un gesto que se entiende al verlo.</h3><p>Acerca un móvil compatible, toca el aviso y abre el enlace.</p></div></div><button class="button button-outline" data-open-demo>Ver la demostración</button></div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="container"><div class="footer-top"><a class="brand" href="./"><span class="brand-icon"><svg><use href="#i-nfc"/></svg></span><span data-brand>tacto</span><span class="brand-nfc">NFC</span></a><p>Las buenas conexiones<br>empiezan con un gesto.</p><nav class="footer-nav" aria-label="Navegación del pie"><a href="modelos.html">La colección</a><a href="personalizadas.html">Personalizadas</a><a href="preguntas.html">Preguntas</a><a href="contacto.html">Contacto</a></nav></div><div class="footer-bottom"><span>© <span id="year">2026</span> <span data-brand>tacto</span> NFC · Madrid sur</span><div><button class="footer-link" data-info="catalog">Sobre este catálogo</button><button class="footer-link" data-info="privacy">Privacidad</button></div><span>Diseño, configuración y trato cercano.</span></div></div></footer>
+
+  <dialog class="product-dialog" id="product-dialog" aria-labelledby="dialog-title"><button class="dialog-close" data-close aria-label="Cerrar detalle">×</button><div class="product-detail-layout"><div class="dialog-art" id="dialog-art"></div><div class="dialog-copy"><p class="eyebrow" id="dialog-category"></p><h2 id="dialog-title"></h2><p id="dialog-description"></p><div class="detail-finish"><span>Explora el diseño</span><div role="group" aria-label="Color de la vista del modelo"><button data-dialog-finish="white" aria-pressed="true">Original</button><button data-dialog-finish="black" aria-pressed="false">Negro</button></div></div><ul class="check-list"><li><svg class="icon"><use href="#i-check"/></svg>Tu enlace configurado en la tarjeta</li><li><svg class="icon"><use href="#i-check"/></svg>Comprobación y explicación de uso</li><li><svg class="icon"><use href="#i-check"/></svg>Entrega en mano a convenir</li></ul><p class="detail-note" id="dialog-note"></p><button class="button" id="dialog-consult">Consultar este modelo</button><span class="detail-disclaimer">Vista ilustrativa · Precio y disponibilidad por confirmar.</span></div></div></dialog>
+  <dialog class="demo-dialog" id="demo-dialog" aria-labelledby="demo-title"><button class="dialog-close" data-close aria-label="Cerrar demostración">×</button><div class="demo-heading"><p class="eyebrow">DEL MUNDO REAL AL DIGITAL</p><h2 id="demo-title">Así empieza la conexión.</h2><p>Una simulación del gesto. Cada móvil puede mostrar un aviso diferente.</p></div><div class="demo-scene" id="demo-scene"><div class="demo-phone"><div class="phone-camera"></div><div class="phone-clock">9:41</div><div class="phone-notification"><svg><use href="#i-nfc"/></svg><span><strong>Enlace detectado</strong>Toca para abrir el destino</span></div><div class="phone-result"><svg><use href="#i-google"/></svg><strong>Tu negocio</strong><span>El enlace ya está abierto.<br>Ahora el cliente decide qué hacer.</span></div><span class="phone-bottom-bar"></span></div><div class="demo-tap-card"><svg><use href="#i-google"/></svg><span>Tu opinión cuenta.</span><svg class="icon"><use href="#i-nfc"/></svg></div></div><p class="demo-step" id="demo-step" aria-live="polite">El móvil se acerca a la tarjeta.</p><button class="button" id="demo-play">Probar el gesto</button><p class="demo-compatibility">NFC compatible y conexión a internet para abrir el enlace.</p></dialog>
+  <dialog class="info-dialog" id="info-dialog" aria-labelledby="info-title"><button class="dialog-close" data-close aria-label="Cerrar información">×</button><p class="eyebrow">INFORMACIÓN</p><h2 id="info-title"></h2><div id="info-content"></div></dialog>
+</body>
+</html>
