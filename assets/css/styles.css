@@ -892,9 +892,9 @@ p {
 }
 
 .theme-tiktok {
-  background: #24252c;
-  color: #fff;
-  border-color: #393c45
+  background: #fff;
+  color: #24252c;
+  border-color: #fff
 }
 
 .theme-tiktok .platform-icon {
@@ -1017,8 +1017,12 @@ p {
 .finish-selector button {
   width: 25px;
   height: 25px;
-  display: grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  line-height: 1;
+  flex-shrink: 0;
   background: transparent;
   border-radius: 50%;
   border: 1px solid transparent
@@ -1033,7 +1037,8 @@ p {
   height: 15px;
   border-radius: 50%;
   border: 1px solid #c8c9c5;
-  display: block
+  display: block;
+  flex-shrink: 0
 }
 
 .finish-light {
@@ -3571,6 +3576,17 @@ dialog::backdrop {
   }
 }
 
+/* Nombre de la persona y empresa se editan por separado. */
+.custom-controls { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 20px; }
+.custom-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.custom-controls .color-picker { justify-self: start; }
+.custom-identity { display: grid; gap: 4px; padding-block: 10px; min-width: 0; }
+.custom-identity .custom-monogram { font-size: clamp(36px, 5vw, 64px); }
+#preview-name { font-size: 15px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+.field-wide { grid-column: 1 / -1; }
+.optional-field { color: #858d81; font-size: 12px; font-weight: 400; }
+@media (max-width: 480px) { .custom-fields { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
+
 /* Navegación entre páginas y portada breve. */
 .demo-notice { background: #edf4e3; border-bottom: 1px solid #dfe8d3; padding-block: 11px; color: #536147; font-size: 13px; }
 .demo-notice > div { display: flex; flex-wrap: wrap; gap: 5px 15px; align-items: center; }
@@ -3678,4 +3694,26 @@ body[data-page="contacto"] .contact-copy h1 { font-size: clamp(38px, 3.8vw, 52px
   .mini-tiktok { top: 32px; left: calc(50% + 26px); }
   .home-personal-card { width: 200px; height: 130px; left: calc(50% - 100px); top: 28px; transform: rotate(-10deg); }
   .home-personal-card strong { font-size: 46px; }
+}
+
+/* Acciones de catálogo y selectores con centros coincidentes. */
+.product-actions { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; }
+.product-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.product-details { border: 1px solid #cbd3c4; border-radius: 6px; background: #f7f9f4; padding: 8px 12px; font-size: 14px; font-weight: 650; line-height: 1.4; white-space: nowrap; }
+.product-details:hover { border-color: #879d71; background: #edf3e6; }
+.product-links .product-consult { font-size: 14px; white-space: nowrap; line-height: 1.4; }
+.finish-selector { align-items: center; gap: 4px; }
+.finish-selector button { width: 32px; height: 32px; padding: 0; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.finish-selector span { width: 16px; height: 16px; margin: 0; flex-shrink: 0; }
+@media (max-width: 700px) {
+  .brand { font-size: 24px; gap: 5px; letter-spacing: -1.2px; }
+  .brand-icon { width: 25px; }
+  .brand-icon svg { width: 25px; height: 25px; }
+  .brand-nfc { font-size: 8px; }
+}
+@media (max-width: 380px) {
+  .header-inner { gap: 8px; }
+  .header .brand { font-size: 21px; }
+  .header-contact { font-size: 11px; padding-inline: 9px; }
+  .menu-toggle { width: 28px; }
 }

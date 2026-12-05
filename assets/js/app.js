@@ -27,7 +27,7 @@
   function renderCatalog(filter = 'all') {
     if (!$('#product-grid')) return;
     const visible = models.filter(model => filter === 'all' || model.category === filter);
-    $('#product-grid').innerHTML = visible.map(model => `<article class="product" data-model="${model.id}"><button class="product-art art-${model.id}" data-details="${model.id}" aria-label="Ver detalles de ${model.name}">${cardMarkup(model, finishes.get(model.id))}</button><div class="product-kicker"><span>${model.label}</span><span>Modelo estándar</span></div><h3><button class="product-title" data-details="${model.id}">${model.name}</button></h3><p class="product-description">${model.description}</p><div class="product-actions"><button class="product-consult" data-consult="${model.id}">Consultar modelo</button><div class="finish-selector" role="group" aria-label="Vista de ${model.name}"><button data-finish="white" aria-label="Ver ${model.name} en su diseño original" aria-pressed="${finishes.get(model.id) === 'white'}"><span class="finish-light"></span></button><button data-finish="black" aria-label="Ver ${model.name} en negro" aria-pressed="${finishes.get(model.id) === 'black'}"><span class="finish-dark"></span></button></div></div></article>`).join('');
+    $('#product-grid').innerHTML = visible.map(model => `<article class="product" data-model="${model.id}"><button class="product-art art-${model.id}" data-details="${model.id}" aria-label="Ver detalles de ${model.name}">${cardMarkup(model, finishes.get(model.id))}</button><div class="product-kicker"><span>${model.label}</span><span>Modelo estándar</span></div><h3><button class="product-title" data-details="${model.id}">${model.name}</button></h3><p class="product-description">${model.description}</p><div class="product-actions"><div class="product-links"><button class="product-details" data-details="${model.id}" aria-label="Ver ficha de ${model.name}">Ver detalles</button><button class="product-consult" data-consult="${model.id}" aria-label="Consultar el modelo ${model.name}">Consultar</button></div><div class="finish-selector" role="group" aria-label="Vista de ${model.name}"><button data-finish="white" aria-label="Ver ${model.name} en claro" aria-pressed="${finishes.get(model.id) === 'white'}"><span class="finish-light"></span></button><button data-finish="black" aria-label="Ver ${model.name} en negro" aria-pressed="${finishes.get(model.id) === 'black'}"><span class="finish-dark"></span></button></div></div></article>`).join('');
     $('#catalog-count').textContent = `${visible.length} ${visible.length === 1 ? 'modelo para explorar' : 'modelos para explorar'}`;
   }
 
@@ -95,8 +95,10 @@
       const id = models.find(model => model.name === value)?.id || (custom ? 'personalizada' : 'otro');
       const params = new URLSearchParams({ modelo: id });
       if (custom) {
+        const person = $('#personal-name')?.value.trim();
         const business = $('#business-name')?.value.trim();
-        if (business) params.set('nombre', business);
+        if (person) params.set('persona', person);
+        if (business) params.set('empresa', business);
         params.set('color', customColor);
       }
       // El fragmento no se envía al servidor: la idea pasa entre páginas en el navegador.
@@ -105,10 +107,12 @@
     }
     $('#inquiry-model').value = value;
     if (custom) {
-      const business = $('#business-name').value.trim();
+      const person = $('#personal-name')?.value.trim() || '';
+      const business = $('#business-name')?.value.trim() || '';
       const existing = $('#inquiry-message').value;
       if (!existing) $('#inquiry-message').value = `Me interesa una tarjeta con diseño personalizado${business ? ` para ${business}` : ''}. Me gusta el estilo en ${palette[customColor][2]}.`;
-      if (business && !$('#inquiry-name').value) $('#inquiry-name').value = business;
+      if (person && !$('#inquiry-name').value) $('#inquiry-name').value = person;
+      if (business && !$('#inquiry-company').value) $('#inquiry-company').value = business;
     }
     invalidateInquiry();
     $('#contacto').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
@@ -126,12 +130,17 @@
     $$('[data-hero]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
   }));
 
-  $('#business-name')?.addEventListener('input', event => {
-    const name = event.target.value.trim();
-    $('#preview-business').textContent = name || 'Tu negocio';
-    const initials = (name || 'Tu negocio').split(/\s+/).slice(0, 2).map(word => [...word][0] || '').join('').toLocaleLowerCase('es');
+  function updateCustomPreview() {
+    const person = $('#personal-name').value.trim();
+    const business = $('#business-name').value.trim();
+    $('#preview-business').textContent = business || 'Tu negocio';
+    $('#preview-name').textContent = person || 'Tu nombre';
+    const initials = (business || person || 'Tu negocio').split(/\s+/).slice(0, 2).map(word => [...word][0] || '').join('').toLocaleLowerCase('es');
     $('#preview-monogram').textContent = `${initials}.`;
-  });
+  }
+  $('#personal-name')?.addEventListener('input', updateCustomPreview);
+  $('#business-name')?.addEventListener('input', updateCustomPreview);
+  if ($('#custom-preview')) updateCustomPreview();
   $$('.color-swatch').forEach(button => button.addEventListener('click', () => {
     customColor = button.dataset.color;
     $('#custom-preview').style.background = palette[customColor][0];
@@ -203,14 +212,15 @@
   $('#inquiry-form')?.addEventListener('change', invalidateInquiry);
   $('#inquiry-form')?.addEventListener('submit', event => {
     event.preventDefault();
-    for (const [field, message] of [['#inquiry-name', 'Escribe tu nombre o el de tu negocio.'], ['#inquiry-message', 'Cuéntanos qué necesitas.']]) {
+    for (const [field, message] of [['#inquiry-name', 'Escribe tu nombre.'], ['#inquiry-message', 'Cuéntanos qué necesitas.']]) {
       $(field).setCustomValidity($(field).value.trim() ? '' : message);
     }
     if (!$('#inquiry-form').reportValidity()) return;
     const name = $('#inquiry-name').value.trim();
     const idea = $('#inquiry-message').value.trim();
     if (!name || !idea) { $('#inquiry-status').textContent = 'Escribe tu nombre y tu idea antes de continuar.'; return; }
-    const text = `Hola, soy ${name}.\n\nMe interesa: ${$('#inquiry-model').value}.\n\n${idea}\n\nMe gustaría conocer las opciones, el precio y la entrega en mano.`;
+    const company = $('#inquiry-company').value.trim();
+    const text = `Hola, soy ${name}.${company ? `\nEmpresa: ${company}.` : ''}\n\nMe interesa: ${$('#inquiry-model').value}.\n\n${idea}\n\nMe gustaría conocer las opciones, el precio y la entrega en mano.`;
     $('#inquiry-text').value = text;
     $('#inquiry-result').hidden = false;
     $('#inquiry-status').textContent = 'Mensaje preparado. Aún no se ha enviado.';
@@ -225,7 +235,7 @@
   });
 
   const info = {
-    catalog: { title: 'Un catálogo para empezar a conectar.', paragraphs: ['Esta es una primera propuesta de catálogo de tarjetas NFC. La marca es provisional y las vistas de las tarjetas son diseños ilustrativos, no fotografías de productos disponibles.', 'El diseño, el acabado, el precio, la disponibilidad y la entrega se confirman al consultar cada modelo. No se realizan compras ni pagos en esta web.', 'Google, Instagram, TikTok, LinkedIn, WhatsApp y Linktree son marcas de sus respectivos titulares. Su mención identifica posibles destinos de los enlaces; no implica afiliación ni respaldo.'] },
+    catalog: { title: 'Un catálogo para empezar a conectar.', paragraphs: ['Esta es una primera propuesta de catálogo de tarjetas NFC. Las vistas de las tarjetas son diseños ilustrativos, no fotografías de productos disponibles.', 'El diseño, el acabado, el precio, la disponibilidad y la entrega se confirman al consultar cada modelo. No se realizan compras ni pagos en esta web.', 'Google, Instagram, TikTok, LinkedIn, WhatsApp y Linktree son marcas de sus respectivos titulares. Su mención identifica posibles destinos de los enlaces; no implica afiliación ni respaldo.'] },
     privacy: { title: 'Tu consulta, bajo tu control.', paragraphs: ['Esta versión no utiliza analítica, cookies, cuentas de usuario ni almacenamiento local. Los campos del formulario se procesan en tu navegador y no se envían a un servidor de esta web.', 'Preparar o copiar una consulta no la envía. Si eliges continuar en WhatsApp o abrir tu correo, el mensaje se comparte con la aplicación que elijas y se aplican las condiciones de ese servicio. Tú decides si lo envías.', 'Al publicar la web, el proveedor de alojamiento puede procesar datos técnicos de acceso. Antes de activar la actividad y los canales de contacto se completará la información del responsable y la política aplicable.'] }
   };
   $$('[data-info]').forEach(button => button.addEventListener('click', () => {
@@ -242,9 +252,12 @@
     if (params.get('modelo') === 'otro') $('#inquiry-model').value = 'Otro enlace';
     if (params.get('modelo') === 'personalizada') {
       $('#inquiry-model').value = 'Diseño personalizado';
-      const business = (params.get('nombre') || '').trim().slice(0, 32);
+      const person = (params.get('persona') || '').trim().slice(0, 48);
+      // "nombre" contenía la empresa en las demos anteriores; mantener esos enlaces.
+      const business = (params.get('empresa') || params.get('nombre') || '').trim().slice(0, 48);
       const color = palette[params.get('color')]?.[2];
-      $('#inquiry-name').value = business;
+      $('#inquiry-name').value = person;
+      $('#inquiry-company').value = business;
       $('#inquiry-message').value = `Me interesa una tarjeta con diseño personalizado${business ? ` para ${business}` : ''}.${color ? ` Me gusta el estilo en ${color}.` : ''}`;
     }
   }

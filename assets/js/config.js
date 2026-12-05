@@ -1,6 +1,6 @@
 /* Configuración pública de la demo. */
 window.TACTO_CONFIG = {
-  "brand": "tacto",
+  "brand": "checkphone",
   "area": "Madrid sur",
   "whatsapp": "",
   "email": ""
