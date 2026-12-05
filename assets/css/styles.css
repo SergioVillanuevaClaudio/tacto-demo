@@ -3605,6 +3605,9 @@ body[data-page="preguntas"] .faq-section { min-height: 580px; }
 body[data-page="contacto"] .contact-copy h1 { font-size: clamp(38px, 3.8vw, 52px); }
 .footer-nav { margin-left: auto; display: flex; gap: 22px; flex-wrap: wrap; font-size: 13px; color: #5e6a51; }
 .footer-nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+/* Al retirar la franja intermedia, la portada enlaza directamente con las dos opciones. */
+body[data-page="inicio"] .hero { min-height: 0; padding-bottom: 16px; }
+.home-paths { padding-top: 32px; }
 .home-paths .section-heading > p { max-width: 290px; }
 .home-path-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
 .home-path { display: grid; grid-template-columns: .9fr 1.1fr; min-height: 370px; border: 1px solid #e8ebe4; border-radius: 20px; overflow: hidden; transition: transform .25s, box-shadow .25s; }
