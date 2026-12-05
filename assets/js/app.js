@@ -133,10 +133,8 @@
   function updateCustomPreview() {
     const person = $('#personal-name').value.trim();
     const business = $('#business-name').value.trim();
-    $('#preview-business').textContent = business || 'Tu negocio';
+    $('#preview-business').textContent = business || 'Tu empresa';
     $('#preview-name').textContent = person || 'Tu nombre';
-    const initials = (business || person || 'Tu negocio').split(/\s+/).slice(0, 2).map(word => [...word][0] || '').join('').toLocaleLowerCase('es');
-    $('#preview-monogram').textContent = `${initials}.`;
   }
   $('#personal-name')?.addEventListener('input', updateCustomPreview);
   $('#business-name')?.addEventListener('input', updateCustomPreview);
@@ -204,7 +202,6 @@
   if (whatsapp && $('#direct-whatsapp')) { $('#direct-whatsapp').hidden = false; $('#direct-whatsapp').href = `https://wa.me/${whatsapp}`; }
   if (email && $('#direct-email')) { $('#direct-email').hidden = false; $('#direct-email').href = `mailto:${email}`; }
   if ((whatsapp || email) && $('#contact-availability')) $('#contact-availability').textContent = 'Prepara tu consulta y elige cómo compartirla. Te confirmaremos disponibilidad, precio y entrega antes de encargar tu tarjeta.';
-  if (document.body.dataset.demo === 'true' && $('#contact-availability')) $('#contact-availability').textContent = 'Esta es una demostración. Puedes preparar y copiar una consulta de prueba; no se envía ni se recibe ningún encargo.';
   $('#inquiry-form')?.addEventListener('input', event => {
     if (event.target.matches('input, textarea')) event.target.setCustomValidity('');
     invalidateInquiry();
@@ -223,7 +220,7 @@
     const text = `Hola, soy ${name}.${company ? `\nEmpresa: ${company}.` : ''}\n\nMe interesa: ${$('#inquiry-model').value}.\n\n${idea}\n\nMe gustaría conocer las opciones, el precio y la entrega en mano.`;
     $('#inquiry-text').value = text;
     $('#inquiry-result').hidden = false;
-    $('#inquiry-status').textContent = 'Mensaje preparado. Aún no se ha enviado.';
+    $('#inquiry-status').textContent = 'Tu consulta está lista para copiar.';
     if (whatsapp) { $('#send-whatsapp').hidden = false; $('#send-whatsapp').href = `https://wa.me/${whatsapp}?text=${encodeURIComponent(text)}`; }
     if (email) { $('#send-email').hidden = false; $('#send-email').href = `mailto:${email}?subject=${encodeURIComponent(`Consulta de tarjeta NFC · ${$('#inquiry-model').value}`)}&body=${encodeURIComponent(text)}`; }
     $('#inquiry-result').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'nearest' });
@@ -233,17 +230,6 @@
     try { await navigator.clipboard.writeText($('#inquiry-text').value); $('#inquiry-status').textContent = 'Consulta copiada. Puedes pegarla en tu conversación o correo.'; }
     catch { $('#inquiry-text').focus(); $('#inquiry-text').select(); $('#inquiry-status').textContent = 'Seleccionamos la consulta. Utiliza Copiar en tu dispositivo.'; }
   });
-
-  const info = {
-    catalog: { title: 'Un catálogo para empezar a conectar.', paragraphs: ['Esta es una primera propuesta de catálogo de tarjetas NFC. Las vistas de las tarjetas son diseños ilustrativos, no fotografías de productos disponibles.', 'El diseño, el acabado, el precio, la disponibilidad y la entrega se confirman al consultar cada modelo. No se realizan compras ni pagos en esta web.', 'Google, Instagram, TikTok, LinkedIn, WhatsApp y Linktree son marcas de sus respectivos titulares. Su mención identifica posibles destinos de los enlaces; no implica afiliación ni respaldo.'] },
-    privacy: { title: 'Tu consulta, bajo tu control.', paragraphs: ['Esta versión no utiliza analítica, cookies, cuentas de usuario ni almacenamiento local. Los campos del formulario se procesan en tu navegador y no se envían a un servidor de esta web.', 'Preparar o copiar una consulta no la envía. Si eliges continuar en WhatsApp o abrir tu correo, el mensaje se comparte con la aplicación que elijas y se aplican las condiciones de ese servicio. Tú decides si lo envías.', 'Al publicar la web, el proveedor de alojamiento puede procesar datos técnicos de acceso. Antes de activar la actividad y los canales de contacto se completará la información del responsable y la política aplicable.'] }
-  };
-  $$('[data-info]').forEach(button => button.addEventListener('click', () => {
-    const content = info[button.dataset.info];
-    $('#info-title').textContent = content.title;
-    $('#info-content').replaceChildren(...content.paragraphs.map(text => { const p = document.createElement('p'); p.textContent = text; return p; }));
-    openDialog($('#info-dialog'));
-  }));
 
   if ($('#inquiry-form')) {
     const params = new URLSearchParams(window.location.hash.slice(1));

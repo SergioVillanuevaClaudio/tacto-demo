@@ -1,4 +1,4 @@
-# checkphone NFC — demo en desarrollo
+# CheckPoint NFC — demo en desarrollo
 
 Maqueta del catálogo para revisión visual y pruebas. Sin ventas ni recepción de solicitudes reales.
 
