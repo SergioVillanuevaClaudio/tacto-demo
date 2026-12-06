@@ -3707,6 +3707,52 @@ body[data-page="inicio"] .hero { min-height: 0; padding-bottom: 16px; }
 /* Acciones de catálogo y selectores con centros coincidentes. */
 .product-actions { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; }
 .product-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.product-price { display: flex; align-items: baseline; gap: 13px; margin-block: 20px; }
+.product-price strong { font-size: 25px; font-weight: 650; letter-spacing: -.04em; }
+.product-price span { font-size: 13px; color: #70786a; }
+.product-price a { text-decoration: underline; text-underline-offset: 3px; }
+.catalog-packs { margin-block: 48px 28px; padding: 28px; border: 1px solid #e1e6da; border-radius: 20px; background: #f7f9f3; scroll-margin-top: 110px; }
+.packs-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 25px; }
+.packs-heading .eyebrow { font-size: 11px; margin-bottom: 12px; }
+.packs-heading h2 { font-size: clamp(26px, 2.8vw, 36px); letter-spacing: -.045em; }
+.packs-heading > p { font-size: 15px; line-height: 1.7; flex-shrink: 0; }
+.pack-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.pack-card { min-width: 0; padding: 23px 20px 20px; border: 1px solid #e0e5d9; border-radius: 12px; background: #fff; }
+.pack-card h3 { font-size: 16px; font-weight: 650; letter-spacing: -.025em; }
+.pack-card .pack-price { font-size: 42px; letter-spacing: -.055em; font-weight: 650; line-height: 1.15; color: var(--ink, #202729); margin-top: 19px; }
+.pack-price span { font-size: 12px; font-weight: 500; letter-spacing: 0; margin-left: 8px; color: #7d8674; }
+.pack-card .pack-unit { font-size: 13px; margin-top: 7px; color: #6a765f; }
+.pack-link { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-top: 1px solid #e6ebdf; padding-top: 16px; margin-top: 21px; font-size: 12px; font-weight: 650; }
+.pack-link:hover { color: #526d30; }
+.pack-conditions { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 25px; }
+.pack-conditions p { font-size: 14px; line-height: 1.8; }
+.pack-conditions strong { font-weight: 650; color: #3b4932; }
+.pack-examples { margin-top: 23px; border-top: 1px solid #dfe6d6; border-bottom: 1px solid #dfe6d6; }
+.pack-examples summary { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding-block: 17px; font-size: 14px; font-weight: 650; cursor: pointer; list-style: none; }
+.pack-examples summary::-webkit-details-marker { display: none; }
+.pack-examples[open] summary > span { transform: rotate(45deg); }
+.pack-examples ul { padding: 0 0 18px 20px; font-size: 14px; line-height: 1.9; color: #65715a; }
+.pack-examples li + li { margin-top: 7px; }
+.catalog-packs .pack-scope { font-size: 12px; line-height: 1.7; margin-top: 15px; }
+.dialog-copy .dialog-price { display: flex; gap: 14px; align-items: center; margin-top: 16px; }
+.dialog-price strong { color: #202729; font-size: 28px; letter-spacing: -.04em; }
+.dialog-price span { font-size: 12px; line-height: 1.6; }
+.inquiry-pack-summary { padding: 15px 17px; border: 1px solid #dfe6d6; background: #f3f7ed; border-radius: 9px; font-size: 14px; line-height: 1.75; margin-block: 18px; }
+@media (max-width: 950px) {
+  .pack-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .packs-heading { align-items: flex-start; flex-direction: column; gap: 15px; }
+}
+@media (max-width: 700px) {
+  .catalog-packs { padding: 21px 17px; margin-bottom: 32px; }
+  .pack-card { padding: 18px 13px; }
+  .pack-card .pack-price { font-size: 34px; }
+  .pack-price span { margin-left: 5px; }
+  .pack-card h3 { font-size: 15px; }
+  .pack-unit { font-size: 12px; }
+  .pack-link { font-size: 11px; line-height: 1.6; }
+  .pack-conditions { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 20px; }
+  .pack-conditions p, .pack-examples ul { font-size: 13px; }
+}
 .product-details { border: 1px solid #cbd3c4; border-radius: 6px; background: #f7f9f4; padding: 8px 12px; font-size: 14px; font-weight: 650; line-height: 1.4; white-space: nowrap; }
 .product-details:hover { border-color: #879d71; background: #edf3e6; }
 .product-links .product-consult { font-size: 14px; white-space: nowrap; line-height: 1.4; }

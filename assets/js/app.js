@@ -5,6 +5,8 @@
   const contactPage = document.body.dataset.static === 'true' ? 'contacto.html' : 'contacto.php';
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const packPrices = JSON.parse($('#catalog-pricing').textContent);
+  const money = value => new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', minimumFractionDigits: Number.isInteger(value) ? 0 : 2, maximumFractionDigits: 2 }).format(value);
   const icon = (name, className = 'icon') => `<svg class="${className}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
   const models = [
     { id: 'google', name: 'Google Reseñas', category: 'reviews', label: 'Reseñas y reputación', headline: 'Tu opinión<br>cuenta.', micro: 'LAS BUENAS EXPERIENCIAS SE COMPARTEN', bottom: 'Google Reseñas', theme: 'white', description: 'Pon el enlace de reseñas de tu negocio al alcance de un gesto.', detail: 'Facilita el acceso al formulario de reseñas de tu ficha de Google. El cliente abre el enlace y decide si quiere escribir y publicar su opinión.', note: 'Necesitaremos el enlace de reseñas de tu negocio. La tarjeta no genera ni publica valoraciones automáticamente.' },
@@ -29,7 +31,7 @@
   const personalDesigns = [
     { id: 'personal', name: 'Tarjeta personal', description: 'Tus redes, tu portfolio y tu contacto profesional, juntos o por separado. Un diseño vertical en ocho colores.', detail: 'Una tarjeta para presentarte a tu manera: compartir tus redes sociales, mostrar tus trabajos como portfolio o reunir teléfono, correo y web en una ficha de contacto profesional. Puedes combinar las tres opciones en una misma página. Adaptamos tu nombre y eliges entre ocho colores.' }
   ];
-  models.push(...personalDesigns.map(model => ({ ...model, category: 'personal', label: 'Tarjeta personal vertical', note: 'El nombre de Sergio ilustra el diseño: lo adaptamos al tuyo. La página de enlaces, la impresión y sus posibles costes se concretan en el presupuesto.' })));
+  models.push(...personalDesigns.map(model => ({ ...model, category: 'personal', label: 'Tarjeta personal vertical', note: 'El nombre de Sergio ilustra el diseño: lo adaptamos al tuyo. Configuramos el acceso a tu página de enlaces, portfolio o ficha de contacto.' })));
   const finishes = new Map(models.map(model => [model.id, 'white']));
   let activeModel = null;
   let customColor = 'lime';
@@ -51,7 +53,7 @@
   function renderCatalog(filter = 'all') {
     if (!$('#product-grid')) return;
     const visible = models.filter(model => filter === 'all' || model.category === filter);
-    $('#product-grid').innerHTML = visible.map(model => `<article class="product" data-model="${model.id}"><button class="product-art art-${model.id}${model.category === 'personal' ? ' art-personal' : ''}" data-details="${model.id}" aria-label="Ver detalles de ${model.name}">${cardMarkup(model, finishes.get(model.id))}</button><div class="product-kicker"><span>${model.label}</span><span>${model.category === 'personal' ? 'Tu presentación digital' : 'Modelo estándar'}</span></div><h3><button class="product-title" data-details="${model.id}">${model.name}</button></h3><p class="product-description">${model.description}</p><div class="product-actions${model.category === 'personal' ? ' personal-product-actions' : ''}"><div class="product-links"><button class="product-details" data-details="${model.id}" aria-label="Ver ficha de ${model.name}">Ver detalles</button><button class="product-consult" data-consult="${model.id}" aria-label="Consultar el modelo ${model.name}">Consultar</button></div>${model.category === 'personal' ? personalColorControls(finishes.get('personal')) : `<div class="finish-selector" role="group" aria-label="Vista de ${model.name}"><button data-finish="white" aria-label="Ver ${model.name} en claro" aria-pressed="${finishes.get(model.id) === 'white'}"><span class="finish-light"></span></button><button data-finish="black" aria-label="Ver ${model.name} en negro" aria-pressed="${finishes.get(model.id) === 'black'}"><span class="finish-dark"></span></button></div>`}</div></article>`).join('');
+    $('#product-grid').innerHTML = visible.map(model => `<article class="product" data-model="${model.id}"><button class="product-art art-${model.id}${model.category === 'personal' ? ' art-personal' : ''}" data-details="${model.id}" aria-label="Ver detalles de ${model.name}">${cardMarkup(model, finishes.get(model.id))}</button><div class="product-kicker"><span>${model.label}</span><span>${model.category === 'personal' ? 'Tu presentación digital' : 'Modelo estándar'}</span></div><h3><button class="product-title" data-details="${model.id}">${model.name}</button></h3><p class="product-description">${model.description}</p><div class="product-price"><strong>${money(packPrices[1])}</strong><span>1 tarjeta · <a href="#packs">Ver packs</a></span></div><div class="product-actions${model.category === 'personal' ? ' personal-product-actions' : ''}"><div class="product-links"><button class="product-details" data-details="${model.id}" aria-label="Ver ficha de ${model.name}">Ver detalles</button><button class="product-consult" data-consult="${model.id}" aria-label="Consultar el modelo ${model.name}">Consultar</button></div>${model.category === 'personal' ? personalColorControls(finishes.get('personal')) : `<div class="finish-selector" role="group" aria-label="Vista de ${model.name}"><button data-finish="white" aria-label="Ver ${model.name} en claro" aria-pressed="${finishes.get(model.id) === 'white'}"><span class="finish-light"></span></button><button data-finish="black" aria-label="Ver ${model.name} en negro" aria-pressed="${finishes.get(model.id) === 'black'}"><span class="finish-dark"></span></button></div>`}</div></article>`).join('');
     $('#catalog-count').textContent = `${visible.length} ${visible.length === 1 ? 'modelo para explorar' : 'modelos para explorar'}`;
   }
 
@@ -141,6 +143,29 @@
     $('#send-whatsapp').removeAttribute('href');
     $('#send-email').removeAttribute('href');
   }
+  function isCollectionInquiry() {
+    const value = $('#inquiry-model').value;
+    return models.some(model => model.name === value) || ['Combinar varios modelos', 'Quiero que me orientéis'].includes(value);
+  }
+  function updateInquiryPricing() {
+    if (!$('#inquiry-form')) return;
+    const collection = isCollectionInquiry();
+    const quantity = $('#inquiry-pack').value;
+    $('#inquiry-pack-field').hidden = !collection;
+    $('#inquiry-pack-summary').textContent = !collection
+      ? 'Cuéntanos tu idea y te preparamos un presupuesto a medida.'
+      : Object.hasOwn(packPrices, quantity)
+        ? `${quantity === '1' ? '1 tarjeta' : `${quantity} tarjetas`} · ${money(packPrices[quantity])} en total. Puedes combinar modelos; entrega conjunta en mano.`
+        : 'Indica la cantidad y los modelos en tu idea. Te proponemos un pack para ese pedido.';
+    const examples = {
+      '2': 'Por ejemplo: 1 de Google Reseñas y 1 de Instagram. Cuéntanos los enlaces y colores que necesitas…',
+      '4': 'Por ejemplo: 2 de Google Reseñas, 1 de Instagram y 1 de reservas. Cuéntanos los enlaces y colores que necesitas…',
+      '10': 'Por ejemplo: 4 de Google Reseñas, 4 de carta digital y 2 de Instagram. Cuéntanos los enlaces y colores que necesitas…'
+    };
+    $('#inquiry-message').placeholder = collection && quantity !== '1'
+      ? examples[quantity] || 'Cuántas tarjetas necesitas, qué modelos quieres combinar y qué enlaces o colores llevará cada una…'
+      : 'Qué modelo te interesa, para quién es y qué enlace quieres abrir…';
+  }
   function setInterest(value, custom = false) {
     if (!$('#inquiry-form')) {
       const id = models.find(model => model.name === value)?.id || (custom ? 'personalizada' : 'otro');
@@ -158,6 +183,7 @@
       return;
     }
     $('#inquiry-model').value = value;
+    updateInquiryPricing();
     if (custom) {
       const person = $('#personal-name')?.value.trim() || '';
       const business = $('#business-name')?.value.trim() || '';
@@ -270,7 +296,11 @@
     if (!name || !idea) { $('#inquiry-status').textContent = 'Escribe tu nombre y tu idea antes de continuar.'; return; }
     const company = $('#inquiry-company').value.trim();
     const color = $('#inquiry-model').value === 'Tarjeta personal' ? personalColors[$('#inquiry-personal-color').value]?.label : '';
-    const text = `Hola, soy ${name}.${company ? `\nEmpresa: ${company}.` : ''}\n\nMe interesa: ${$('#inquiry-model').value}.${color ? `\nColor: ${color}.` : ''}\n\n${idea}\n\nMe gustaría conocer las opciones, el precio y la entrega en mano.`;
+    const quantity = $('#inquiry-pack').value;
+    const pack = isCollectionInquiry() ? Object.hasOwn(packPrices, quantity)
+      ? `\nCantidad: ${quantity === '1' ? '1 tarjeta' : `${quantity} tarjetas`}.\nPrecio del pack: ${money(packPrices[quantity])}.\nModelos combinables, con entrega conjunta en mano.`
+      : '\nCantidad: otra cantidad, detallada en mi idea.' : '';
+    const text = `Hola, soy ${name}.${company ? `\nEmpresa: ${company}.` : ''}\n\nMe interesa: ${$('#inquiry-model').value}.${color ? `\nColor: ${color}.` : ''}${pack}\n\n${idea}\n\nMe gustaría concretar los modelos, los enlaces y la entrega en mano.`;
     $('#inquiry-text').value = text;
     $('#inquiry-result').hidden = false;
     $('#inquiry-status').textContent = 'Tu consulta está lista para copiar.';
@@ -289,11 +319,16 @@
     const legacy = { 'personal-esencial': 'white', 'personal-elegante': 'graphite', 'personal-creativa': 'white' };
     const model = models.find(item => item.id === (legacy[params.get('modelo')] ? 'personal' : params.get('modelo')));
     if (model) $('#inquiry-model').value = model.name;
+    if (params.get('modelo') === 'mixto') $('#inquiry-model').value = 'Combinar varios modelos';
+    const requestedPack = params.get('pack');
+    if (Object.hasOwn(packPrices, requestedPack) || requestedPack === 'other') $('#inquiry-pack').value = requestedPack;
     $('#inquiry-personal-color').innerHTML = Object.entries(personalColors).map(([id, color]) => `<option value="${id}">${color.label}</option>`).join('');
     const requestedColor = params.get('color') || legacy[params.get('modelo')];
     if (personalColors[requestedColor]) $('#inquiry-personal-color').value = requestedColor;
     const updateColorField = () => { $('#inquiry-personal-color-field').hidden = $('#inquiry-model').value !== 'Tarjeta personal'; };
     $('#inquiry-model').addEventListener('change', updateColorField);
+    $('#inquiry-model').addEventListener('change', updateInquiryPricing);
+    $('#inquiry-pack').addEventListener('change', updateInquiryPricing);
     updateColorField();
     if (params.get('modelo') === 'otro') $('#inquiry-model').value = 'Otro enlace';
     if (params.get('modelo') === 'personalizada') {
@@ -306,6 +341,13 @@
       $('#inquiry-company').value = business;
       $('#inquiry-message').value = `Me interesa una tarjeta con diseño personalizado${business ? ` para ${business}` : ''}.${color ? ` Me gusta el estilo en ${color}.` : ''}`;
     }
+    updateInquiryPricing();
   }
   selectCatalogFilter(location.hash.slice(1));
+  // El catálogo se dibuja con JS: situar el enlace profundo cuando ya ocupa su altura final.
+  if ($('#packs') && location.hash === '#packs') {
+    document.fonts.ready.then(() => {
+      if (location.hash === '#packs') $('#packs').scrollIntoView({ behavior: 'instant', block: 'start' });
+    });
+  }
 })();
