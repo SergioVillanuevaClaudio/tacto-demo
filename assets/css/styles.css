@@ -916,6 +916,11 @@ p {
   color: #574f40
 }
 
+.theme-reservas { background: #f7e4ca; color: #77512f; }
+.theme-carta { background: #e4ecd9; color: #354c32; }
+.art-reservas { --art-bg: #faf4ed; }
+.art-carta { --art-bg: #f1f5ed; }
+
 .google-stripe {
   position: absolute;
   bottom: 0;
