@@ -14,10 +14,18 @@
     { id: 'whatsapp', name: 'WhatsApp', category: 'contact', label: 'Conversación directa', headline: 'Hablemos<br>por WhatsApp.', micro: 'DE UN TOQUE A UNA CONVERSACIÓN', bottom: 'Tu negocio, más cerca', theme: 'whatsapp', description: 'Facilita el acceso a un chat para consultas, citas o información.', detail: 'La tarjeta abre un enlace a tu WhatsApp. Podemos preparar un texto inicial para que el cliente tenga una forma sencilla de empezar la conversación.', note: 'El visitante debe tener acceso a WhatsApp y confirmar el envío de cualquier mensaje.' },
     { id: 'links', name: 'Varios enlaces', category: 'contact', label: 'Todo en un lugar', headline: 'Todo lo tuyo.<br>En un toque.', micro: 'UNA TARJETA, VARIAS POSIBILIDADES', bottom: 'Descubre nuestro mundo', theme: 'links', description: 'Reúne tus redes, ubicación y contacto en una página de enlaces.', detail: 'La tarjeta abre una página con varios destinos para que el visitante elija: redes, correo, ubicación o reseñas. Podemos configurar el acceso a una página de enlaces como Linktree.', note: 'El chip abre un único enlace a esa página. Sus funciones y posibles cuotas dependen de la plataforma elegida y se acuerdan contigo.' }
   ];
+  const personalColors = {
+    white: { label: 'Blanco', bg: '#fcfbf8', fg: '#232829', accent: '#a4c73e' },
+    graphite: { label: 'Grafito', bg: '#292a2e', fg: '#f7f5f0', accent: '#cbb4ed' },
+    lime: { label: 'Lima', bg: '#d4ef91', fg: '#25351b', accent: '#617b2d' },
+    sky: { label: 'Azul cielo', bg: '#bfe2f3', fg: '#254a5a', accent: '#477e95' },
+    sand: { label: 'Arena', bg: '#eee4d3', fg: '#514534', accent: '#a08259' },
+    peach: { label: 'Melocotón', bg: '#ffd2bc', fg: '#603d2e', accent: '#b16e50' },
+    sage: { label: 'Salvia', bg: '#dce7dc', fg: '#304d3c', accent: '#6e9276' },
+    navy: { label: 'Azul noche', bg: '#25384c', fg: '#f3f6fa', accent: '#b0d7ea' }
+  };
   const personalDesigns = [
-    { id: 'personal-esencial', name: 'Personal · Esencial', style: 'essential', description: 'Blanco, tipografía limpia y un toque lima. Tu nombre y tus redes, con espacio para respirar.', detail: 'Una tarjeta vertical de estilo minimalista, con tu nombre como protagonista. Personalizamos los datos y configuramos el acceso a una página que reúna tus redes, proyectos y contacto.' },
-    { id: 'personal-creativa', name: 'Personal · Creativa', style: 'creative', description: 'Lavanda, iniciales de fondo y una composición con personalidad. Una presentación muy tuya.', detail: 'Un diseño vertical con iniciales grandes y tonos lavanda. Adaptamos el nombre y la composición a tu identidad, y acordamos los enlaces que aparecerán en tu página personal.' },
-    { id: 'personal-elegante', name: 'Personal · Elegante', style: 'elegant', description: 'Grafito, letras claras y un detalle lavanda. Una forma sobria de compartir todo lo tuyo.', detail: 'Una tarjeta vertical en tonos oscuros y tipografía clara. El diseño se adapta a tu nombre y abre una página con tus redes y vías de contacto, para que cada persona elija cómo conectar contigo.' }
+    { id: 'personal', name: 'Tarjeta personal', description: 'Tu nombre y tus redes en un diseño vertical. Elige el color que va contigo.', detail: 'Una tarjeta vertical con tu nombre como protagonista y ocho colores para elegir. Adaptamos los datos y configuramos el acceso a una página que reúna tus redes, proyectos y contacto.' }
   ];
   models.push(...personalDesigns.map(model => ({ ...model, category: 'personal', label: 'Tarjeta personal vertical', note: 'El nombre de Sergio ilustra el diseño: lo adaptamos al tuyo. La página de enlaces, la impresión y sus posibles costes se concretan en el presupuesto.' })));
   const finishes = new Map(models.map(model => [model.id, 'white']));
@@ -27,16 +35,21 @@
 
   function cardMarkup(model, finish = 'white') {
     if (model.category === 'personal') {
-      return `<div class="card-face personal-card personal-${model.style}" aria-hidden="true">${model.style === 'creative' ? '<span class="personal-watermark">SVC</span>' : ''}<div class="card-top"><span class="personal-initials">SVC</span>${icon('nfc')}</div><strong class="personal-fullname">Sergio<br>Villanueva<br>Claudio</strong><div class="personal-card-bottom"><span class="personal-tagline">${model.style === 'creative' ? 'Mis redes, en un toque.' : 'Conectemos.'}</span><span class="personal-tap">Acerca tu móvil</span><div class="personal-networks">${icon('instagram')}${icon('tiktok')}${icon('linkedin')}</div></div></div>`;
+      const color = personalColors[finish] || personalColors.white;
+      return `<div class="card-face personal-card personal-unified" style="--personal-bg:${color.bg};--personal-fg:${color.fg};--personal-accent:${color.accent}" aria-hidden="true"><div class="card-top"><span class="personal-initials">SVC</span>${icon('nfc')}</div><strong class="personal-fullname">Sergio<br>Villanueva<br>Claudio</strong><div class="personal-card-bottom"><span class="personal-tagline">Conectemos.</span><span class="personal-tap">Acerca tu móvil</span><div class="personal-networks">${icon('instagram')}${icon('tiktok')}${icon('linkedin')}</div></div></div>`;
     }
     const theme = finish === 'black' ? 'black' : model.theme;
     return `<div class="card-face theme-${theme}" aria-hidden="true"><div class="card-top">${icon(model.id, 'platform-icon')}${icon('nfc')}</div><div class="card-message"><span>${model.micro}</span><strong>${model.headline}</strong></div><div class="card-bottom"><span>Acerca tu móvil</span><span>${model.bottom}</span></div>${model.id === 'google' ? '<div class="google-stripe"></div>' : ''}</div>`;
   }
 
+  function personalColorControls(selected) {
+    return `<div class="personal-options"><span data-personal-color-label>Color: ${personalColors[selected].label}</span><div class="personal-color-selector" role="group" aria-label="Color de la tarjeta personal">${Object.entries(personalColors).map(([id, color]) => `<button type="button" data-personal-color="${id}" style="--swatch:${color.bg}" aria-label="Ver tarjeta personal en ${color.label}" aria-pressed="${id === selected}"><span></span></button>`).join('')}</div></div>`;
+  }
+
   function renderCatalog(filter = 'all') {
     if (!$('#product-grid')) return;
     const visible = models.filter(model => filter === 'all' || model.category === filter);
-    $('#product-grid').innerHTML = visible.map(model => `<article class="product" data-model="${model.id}"><button class="product-art art-${model.id}${model.category === 'personal' ? ' art-personal' : ''}" data-details="${model.id}" aria-label="Ver detalles de ${model.name}">${cardMarkup(model, finishes.get(model.id))}</button><div class="product-kicker"><span>${model.label}</span><span>${model.category === 'personal' ? 'Tu nombre y tus redes' : 'Modelo estándar'}</span></div><h3><button class="product-title" data-details="${model.id}">${model.name}</button></h3><p class="product-description">${model.description}</p><div class="product-actions"><div class="product-links"><button class="product-details" data-details="${model.id}" aria-label="Ver ficha de ${model.name}">Ver detalles</button><button class="product-consult" data-consult="${model.id}" aria-label="Consultar el modelo ${model.name}">Consultar</button></div>${model.category === 'personal' ? '' : `<div class="finish-selector" role="group" aria-label="Vista de ${model.name}"><button data-finish="white" aria-label="Ver ${model.name} en claro" aria-pressed="${finishes.get(model.id) === 'white'}"><span class="finish-light"></span></button><button data-finish="black" aria-label="Ver ${model.name} en negro" aria-pressed="${finishes.get(model.id) === 'black'}"><span class="finish-dark"></span></button></div>`}</div></article>`).join('');
+    $('#product-grid').innerHTML = visible.map(model => `<article class="product" data-model="${model.id}"><button class="product-art art-${model.id}${model.category === 'personal' ? ' art-personal' : ''}" data-details="${model.id}" aria-label="Ver detalles de ${model.name}">${cardMarkup(model, finishes.get(model.id))}</button><div class="product-kicker"><span>${model.label}</span><span>${model.category === 'personal' ? 'Tu nombre y tus redes' : 'Modelo estándar'}</span></div><h3><button class="product-title" data-details="${model.id}">${model.name}</button></h3><p class="product-description">${model.description}</p><div class="product-actions${model.category === 'personal' ? ' personal-product-actions' : ''}"><div class="product-links"><button class="product-details" data-details="${model.id}" aria-label="Ver ficha de ${model.name}">Ver detalles</button><button class="product-consult" data-consult="${model.id}" aria-label="Consultar el modelo ${model.name}">Consultar</button></div>${model.category === 'personal' ? personalColorControls(finishes.get('personal')) : `<div class="finish-selector" role="group" aria-label="Vista de ${model.name}"><button data-finish="white" aria-label="Ver ${model.name} en claro" aria-pressed="${finishes.get(model.id) === 'white'}"><span class="finish-light"></span></button><button data-finish="black" aria-label="Ver ${model.name} en negro" aria-pressed="${finishes.get(model.id) === 'black'}"><span class="finish-dark"></span></button></div>`}</div></article>`).join('');
     $('#catalog-count').textContent = `${visible.length} ${visible.length === 1 ? 'modelo para explorar' : 'modelos para explorar'}`;
   }
 
@@ -72,6 +85,18 @@
     }
   });
 
+  document.addEventListener('click', event => {
+    const swatch = event.target.closest('[data-personal-color]');
+    const color = swatch?.dataset.personalColor;
+    if (!personalColors[color]) return;
+    finishes.set('personal', color);
+    const personalArticle = $('.product[data-model="personal"]');
+    if (personalArticle) $('.product-art', personalArticle).innerHTML = cardMarkup(models.find(model => model.id === 'personal'), color);
+    if (activeModel?.id === 'personal' && $('#product-dialog').open) updateDialogArt(color);
+    $$('[data-personal-color]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.personalColor === color)));
+    $$('[data-personal-color-label]').forEach(label => { label.textContent = `Color: ${personalColors[color].label}`; });
+  });
+
   function openDialog(dialog) {
     dialog.showModal();
     document.body.classList.add('modal-open');
@@ -100,6 +125,8 @@
     $('#dialog-description').textContent = activeModel.detail;
     $('#dialog-note').textContent = activeModel.note;
     $('.detail-finish').hidden = activeModel.category === 'personal';
+    $('#dialog-personal-options').hidden = activeModel.category !== 'personal';
+    $('#dialog-personal-options').innerHTML = activeModel.category === 'personal' ? personalColorControls(finishes.get('personal')) : '';
     updateDialogArt(finishes.get(id));
     openDialog($('#product-dialog'));
   }
@@ -116,6 +143,7 @@
     if (!$('#inquiry-form')) {
       const id = models.find(model => model.name === value)?.id || (custom ? 'personalizada' : 'otro');
       const params = new URLSearchParams({ modelo: id });
+      if (id === 'personal') params.set('color', finishes.get('personal'));
       if (custom) {
         const person = $('#personal-name')?.value.trim();
         const business = $('#business-name')?.value.trim();
@@ -239,7 +267,8 @@
     const idea = $('#inquiry-message').value.trim();
     if (!name || !idea) { $('#inquiry-status').textContent = 'Escribe tu nombre y tu idea antes de continuar.'; return; }
     const company = $('#inquiry-company').value.trim();
-    const text = `Hola, soy ${name}.${company ? `\nEmpresa: ${company}.` : ''}\n\nMe interesa: ${$('#inquiry-model').value}.\n\n${idea}\n\nMe gustaría conocer las opciones, el precio y la entrega en mano.`;
+    const color = $('#inquiry-model').value === 'Tarjeta personal' ? personalColors[$('#inquiry-personal-color').value]?.label : '';
+    const text = `Hola, soy ${name}.${company ? `\nEmpresa: ${company}.` : ''}\n\nMe interesa: ${$('#inquiry-model').value}.${color ? `\nColor: ${color}.` : ''}\n\n${idea}\n\nMe gustaría conocer las opciones, el precio y la entrega en mano.`;
     $('#inquiry-text').value = text;
     $('#inquiry-result').hidden = false;
     $('#inquiry-status').textContent = 'Tu consulta está lista para copiar.';
@@ -255,8 +284,15 @@
 
   if ($('#inquiry-form')) {
     const params = new URLSearchParams(window.location.hash.slice(1));
-    const model = models.find(item => item.id === params.get('modelo'));
+    const legacy = { 'personal-esencial': 'white', 'personal-elegante': 'graphite', 'personal-creativa': 'white' };
+    const model = models.find(item => item.id === (legacy[params.get('modelo')] ? 'personal' : params.get('modelo')));
     if (model) $('#inquiry-model').value = model.name;
+    $('#inquiry-personal-color').innerHTML = Object.entries(personalColors).map(([id, color]) => `<option value="${id}">${color.label}</option>`).join('');
+    const requestedColor = params.get('color') || legacy[params.get('modelo')];
+    if (personalColors[requestedColor]) $('#inquiry-personal-color').value = requestedColor;
+    const updateColorField = () => { $('#inquiry-personal-color-field').hidden = $('#inquiry-model').value !== 'Tarjeta personal'; };
+    $('#inquiry-model').addEventListener('change', updateColorField);
+    updateColorField();
     if (params.get('modelo') === 'otro') $('#inquiry-model').value = 'Otro enlace';
     if (params.get('modelo') === 'personalizada') {
       $('#inquiry-model').value = 'Diseño personalizado';
