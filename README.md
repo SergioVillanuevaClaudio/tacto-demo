@@ -1,7 +1,5 @@
-# CheckPoint NFC — demo en desarrollo
+# CheckPoint NFC
 
-Maqueta del catálogo para revisión visual y pruebas. Sin ventas ni recepción de solicitudes reales.
+HTML, CSS y JavaScript exportados desde el proyecto local PHP. Incluye catálogo, precios y packs, ideas de uso, personalización y el perfil personal de Sergio.
 
-HTML, CSS y JavaScript generados desde el proyecto local. La demo conserva filtros, fichas, personalización y simulación NFC.
-
-Para publicar desde una rama en GitHub Pages: Settings → Pages → Deploy from a branch → main → / (root).
+La publicación se realiza con GitHub Actions mediante .github/workflows/deploy-pages.yml. En Settings → Pages, la fuente debe ser GitHub Actions. Cada actualización de main publica los archivos estáticos; no se ejecuta PHP en GitHub Pages.

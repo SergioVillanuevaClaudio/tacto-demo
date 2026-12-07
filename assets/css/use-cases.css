@@ -1,0 +1,70 @@
+.uses-intro { padding-block: 48px 56px; }
+.uses-intro h1 { font-size: clamp(42px, 5vw, 72px); line-height: 1.08; letter-spacing: -.055em; }
+.uses-intro > p:last-child { max-width: 650px; margin-top: 26px; font-size: 19px; line-height: 1.8; }
+.uses-feature { display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px; align-items: center; padding: 40px; background: #edf2e5; border-radius: 24px; }
+.uses-feature-copy h2 { font-size: clamp(30px, 3.2vw, 44px); line-height: 1.15; }
+.uses-feature-copy > p:not(.eyebrow) { font-size: 16px; line-height: 1.8; margin-top: 23px; color: #4a5742; }
+.uses-feature-copy .button { margin-top: 26px; background: #fff; }
+.uses-destination strong { font-weight: 700; color: #283522; }
+.parcel-scene { position: relative; min-height: 315px; }
+.parcel-box { position: absolute; width: 83%; height: 215px; bottom: 20px; left: 2%; transform: rotate(-8deg); border: 1px solid #c9a978; border-radius: 7px; background: #dfc39b; box-shadow: 0 16px 27px -22px #51442b88; }
+.parcel-tape { position: absolute; width: 18%; height: 100%; left: 47%; background: #ead4b5; border-inline: 1px solid #cdb18a; }
+.parcel-label { position: absolute; left: 24px; bottom: 25px; padding: 16px 20px; background: #fffdf6; border-radius: 3px; font-size: 18px; font-weight: 650; line-height: 1.3; color: #5a4a33; }
+.parcel-card { position: absolute; top: 12px; right: 3%; display: flex; flex-direction: column; justify-content: space-between; width: 235px; aspect-ratio: 85.6 / 54; padding: 21px; border-radius: 11px; background: #fff; transform: rotate(9deg); box-shadow: 0 14px 28px -17px #26371a66; color: #253323; }
+.parcel-card > span:first-child { font-size: 10px; letter-spacing: .07em; font-weight: 750; }
+.parcel-card > strong { font-size: 23px; letter-spacing: -.045em; line-height: 1.13; font-weight: 650; }
+.parcel-card > span:last-child { font-size: 10px; color: #66745e; }
+.parcel-card svg { position: absolute; right: 18px; top: 17px; width: 23px; height: 23px; }
+.use-examples { padding-block: 84px 70px; }
+.use-examples .section-heading h2 { font-size: clamp(30px, 3.3vw, 46px); line-height: 1.2; }
+.use-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 28px; }
+.use-example { display: flex; flex-direction: column; align-items: flex-start; padding: 28px 0; border-top: 1px solid #dfe5da; }
+.use-example-top { display: flex; align-items: center; gap: 12px; color: #5f6e54; font-size: 14px; font-weight: 600; }
+.use-icon { display: grid; place-items: center; width: 42px; height: 42px; background: #f0f4e9; border-radius: 12px; }
+.use-icon svg { width: 24px; height: 24px; }
+.use-example h3 { margin-top: 25px; font-size: 25px; line-height: 1.2; max-width: 330px; }
+.use-example > p { font-size: 16px; line-height: 1.8; margin-top: 16px; }
+.use-example .use-audience { font-size: 14px; color: #52623f; }
+.use-example .use-destination { margin-block: 22px 26px; padding-top: 18px; border-top: 1px solid #e8ece3; width: 100%; }
+.use-destination strong { display: block; font-size: 14px; margin-bottom: 6px; color: #263322; }
+.use-example > a, .design-audiences a { margin-top: auto; font-size: 14px; font-weight: 650; border-bottom: 1px solid #9cad88; padding-bottom: 4px; }
+.use-example > a:hover, .design-audiences a:hover { color: #506b2c; }
+.uses-identity { display: flex; align-items: center; justify-content: space-between; gap: 45px; background: #f2f5ee; border-radius: 20px; padding: 40px; }
+.uses-identity > div { max-width: 680px; }
+.uses-identity h2 { font-size: 36px; line-height: 1.15; }
+.uses-identity p:not(.eyebrow) { margin-top: 18px; font-size: 16px; line-height: 1.8; }
+.uses-identity .button { flex-shrink: 0; }
+.uses-questions { padding-block: 72px 88px; }
+.uses-questions h2 { font-size: 30px; margin-bottom: 30px; }
+.uses-questions details { padding-block: 21px; border-top: 1px solid #dfe5da; }
+.uses-questions summary { display: flex; gap: 20px; justify-content: space-between; cursor: pointer; list-style: none; font-size: 17px; font-weight: 600; }
+.uses-questions summary::-webkit-details-marker { display: none; }
+.uses-questions summary span { color: #61744a; }
+.uses-questions details[open] summary span { transform: rotate(45deg); }
+.uses-questions details p { margin-top: 18px; max-width: 900px; font-size: 16px; line-height: 1.85; }
+.uses-questions details a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 1000px) {
+  .uses-feature { padding: 32px; gap: 28px; }
+  .parcel-card { width: 200px; }
+  .use-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .uses-identity { align-items: flex-start; flex-direction: column; gap: 28px; }
+}
+@media (max-width: 700px) {
+  .uses-intro { padding-block: 30px 35px; }
+  .uses-intro h1 { font-size: clamp(36px,9vw,54px); }
+  .uses-intro > p:last-child { font-size: 17px; margin-top: 20px; }
+  .uses-feature { grid-template-columns: minmax(0,1fr); gap: 20px; padding: 26px 22px; }
+  .parcel-scene { min-height: 250px; }
+  .parcel-box { height: 175px; }
+  .parcel-label { left: 18px; bottom: 20px; padding: 12px; font-size: 16px; }
+  .parcel-card { width: 200px; padding: 18px; top: 8px; right: 2%; }
+  .parcel-card > strong { font-size: 22px; }
+  .use-examples { padding-block: 50px 35px; }
+  .use-grid { grid-template-columns: minmax(0,1fr); gap: 8px; }
+  .use-example h3 { font-size: 26px; max-width: 360px; }
+  .uses-identity { padding: 28px 24px; }
+  .uses-identity h2 { font-size: 30px; }
+  .uses-questions { padding-block: 48px 60px; }
+  .uses-questions h2 { font-size: 26px; }
+  .uses-questions summary { font-size: 16px; }
+}
