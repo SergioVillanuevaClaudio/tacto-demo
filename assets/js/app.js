@@ -29,9 +29,9 @@
     navy: { label: 'Azul noche', bg: '#25384c', fg: '#f3f6fa', accent: '#b0d7ea' }
   };
   const personalDesigns = [
-    { id: 'personal', name: 'Tarjeta personal', description: 'Tus redes, tu portfolio y tu contacto profesional, juntos o por separado. Un diseño vertical en ocho colores.', detail: 'Una tarjeta para presentarte a tu manera: compartir tus redes sociales, mostrar tus trabajos como portfolio o reunir teléfono, correo y web en una ficha de contacto profesional. Puedes combinar las tres opciones en una misma página. Adaptamos tu nombre y eliges entre ocho colores.' }
+    { id: 'personal', name: 'Tarjeta personal', logo: 'assets/brand/checkpoint-logo.png', description: 'Tus redes, tu portfolio y tu contacto profesional, juntos o por separado. Un diseño vertical en ocho colores.', detail: 'Una tarjeta para presentarte a tu manera: compartir tus redes sociales, mostrar tus trabajos como portfolio o reunir teléfono, correo y web en una ficha de contacto profesional. Puedes combinar las tres opciones en una misma página. Adaptamos tu nombre y eliges entre ocho colores.' }
   ];
-  models.push(...personalDesigns.map(model => ({ ...model, category: 'personal', label: 'Tarjeta personal vertical', note: 'El nombre de Sergio ilustra el diseño: lo adaptamos al tuyo. Configuramos el acceso a tu página de enlaces, portfolio o ficha de contacto.' })));
+  models.push(...personalDesigns.map(model => ({ ...model, category: 'personal', label: 'Tarjeta personal vertical', note: 'El nombre y el logo de Sergio ilustran el diseño: los adaptamos a tu identidad. Configuramos el acceso a tu página de enlaces, portfolio o ficha de contacto.' })));
   const finishes = new Map(models.map(model => [model.id, 'white']));
   let activeModel = null;
   let customColor = 'lime';
@@ -40,7 +40,7 @@
   function cardMarkup(model, finish = 'white') {
     if (model.category === 'personal') {
       const color = personalColors[finish] || personalColors.white;
-      return `<div class="card-face personal-card personal-unified" style="--personal-bg:${color.bg};--personal-fg:${color.fg};--personal-accent:${color.accent}" aria-hidden="true"><div class="card-top"><span class="personal-initials">SVC</span>${icon('nfc')}</div><strong class="personal-fullname">Sergio<br>Villanueva<br>Claudio</strong><div class="personal-card-bottom"><span class="personal-tagline">Conectemos.</span><span class="personal-tap">Acerca tu móvil</span><div class="personal-networks">${icon('instagram')}${icon('tiktok')}${icon('linkedin')}</div></div></div>`;
+      return `<div class="card-face personal-card personal-unified" style="--personal-bg:${color.bg};--personal-fg:${color.fg};--personal-accent:${color.accent}" aria-hidden="true"><div class="card-top"><span class="personal-brand"><img src="${model.logo}" alt="" width="518" height="89"></span>${icon('nfc')}</div><strong class="personal-fullname">Sergio<br>Villanueva<br>Claudio</strong><div class="personal-card-bottom"><span class="personal-tagline">Conectemos.</span><span class="personal-tap">Acerca tu móvil</span><div class="personal-networks">${icon('instagram')}${icon('tiktok')}${icon('linkedin')}</div></div></div>`;
     }
     const theme = finish === 'black' ? 'black' : model.theme;
     return `<div class="card-face theme-${theme}" aria-hidden="true"><div class="card-top">${icon(model.id, 'platform-icon')}${icon('nfc')}</div><div class="card-message"><span>${model.micro}</span><strong>${model.headline}</strong></div><div class="card-bottom"><span>Acerca tu móvil</span><span>${model.bottom}</span></div>${model.id === 'google' ? '<div class="google-stripe"></div>' : ''}</div>`;
