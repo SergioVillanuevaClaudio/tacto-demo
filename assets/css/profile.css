@@ -34,8 +34,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid #526c26; outline-offs
 .eyebrow { margin: 0; font-size: .875rem; font-weight: 650; letter-spacing: .04em; }
 .nfc-mark { width: 29px; height: 29px; color: #64734f; }
 .identity { margin: 43px 0 32px; }
-.identity-logo { width: 260px; max-width: 100%; margin-bottom: 32px; padding: 14px; border: 1px solid #d5dfc8; border-radius: 13px; background: #fff; }
-.identity-logo img { display: block; width: 100%; height: auto; }
+.identity-logo { display: grid; place-items: center; width: 108px; height: 108px; margin-bottom: 30px; border: 1px solid #d5dfc8; border-radius: 50%; background: #fff; }
+.identity-logo img { display: block; width: 72px; height: 72px; }
 h1 { margin: 0; max-width: 370px; font-size: clamp(2.15rem, 4.1vw, 3.125rem); font-weight: 650; line-height: 1.12; letter-spacing: -.055em; overflow-wrap: break-word; }
 h1 > span:first-child { display: block; }
 .name-dot { color: #6b8144; }
@@ -72,7 +72,7 @@ h1 > span:first-child { display: block; }
 .project-art { display: grid; align-items: center; padding-right: 4px; }
 .mini-card { position: relative; display: flex; flex-direction: column; width: 96px; height: 148px; padding: 12px; border-radius: 9px; background: var(--lime); color: #293a20; transform: rotate(9deg); box-shadow: 9px 10px 24px #0003; transition: transform .25s; }
 .project-link:hover .mini-card { transform: rotate(3deg); }
-.mini-brand { display: block; width: 59px; padding: 3px; border-radius: 3px; background: #fff; }
+.mini-brand { display: block; width: 22px; padding: 2px; border-radius: 5px; background: #fff; }
 .mini-brand img { display: block; width: 100%; height: auto; }
 .mini-card svg { position: absolute; top: 12px; right: 9px; width: 14px; height: 14px; }
 .mini-name { margin-top: auto; font-size: 13px; line-height: 1.15; font-weight: 650; letter-spacing: -.04em; }
@@ -94,7 +94,8 @@ h1 > span:first-child { display: block; }
   .profile-card { display: block; border-radius: 25px; }
   .profile-intro { padding: 25px; }
   .identity { position: relative; margin: 24px 0; }
-  .identity-logo { width: 220px; margin-bottom: 24px; padding: 12px; }
+  .identity-logo { width: 66px; height: 66px; margin-bottom: 20px; }
+  .identity-logo img { width: 46px; height: 46px; }
   h1 { max-width: 350px; font-size: clamp(1.9rem, 7.8vw, 2.35rem); }
   .identity p { margin-top: 15px; }
   .identity p br { display: none; }

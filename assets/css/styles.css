@@ -3820,7 +3820,7 @@ body[data-page="inicio"] .hero { min-height: 0; padding-bottom: 16px; }
 .card-face.personal-card { aspect-ratio: 54 / 85.6; padding: 20px; background: #fcfbf8; color: #232829; justify-content: space-between; }
 .product-art .personal-card { width: 184px; max-width: 100%; transform: rotate(-4deg); }
 .personal-card .card-top { align-items: flex-start; }
-.personal-brand { display: block; width: 108px; max-width: calc(100% - 32px); padding: 6px; border-radius: 5px; background: #fff; }
+.personal-brand { display: block; width: 34px; padding: 4px; border-radius: 7px; background: #fff; }
 .personal-brand img { display: block; width: 100%; height: auto; }
 .personal-card .personal-fullname { display: block; font-size: 24px; line-height: 1.06; letter-spacing: -.055em; font-weight: 600; }
 .personal-card-bottom { border-top: 1px solid currentColor; padding-top: 11px; }
@@ -3844,7 +3844,7 @@ body[data-page="inicio"] .hero { min-height: 0; padding-bottom: 16px; }
 .product-grid:has(> .product[data-model="personal"]:only-child) { grid-template-columns: minmax(0, 480px); justify-content: center; }
 .dialog-art.art-personal .personal-card { width: 240px; max-width: 100%; transform: rotate(-4deg); padding: 25px; }
 .dialog-art .personal-card .personal-fullname { font-size: 31px; }
-.dialog-art .personal-card .personal-brand { width: 142px; }
+.dialog-art .personal-card .personal-brand { width: 42px; padding: 5px; }
 .dialog-art .personal-card .personal-tagline { font-size: 13px; }
 .dialog-art .personal-card .personal-tap { font-size: 10px; }
 .dialog-art .personal-networks { margin-top: 22px; }
