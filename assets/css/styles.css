@@ -256,6 +256,20 @@ p {
   line-height: 1
 }
 
+.brand-logo {
+  display: block;
+  width: 252px;
+  max-width: 100%;
+  height: auto
+}
+
+.header .brand {
+  flex: 0 1 252px;
+  min-width: 0
+}
+
+.footer .brand { flex-shrink: 0; }
+
 .brand-icon {
   display: grid;
   place-items: center;
@@ -3760,12 +3774,16 @@ body[data-page="inicio"] .hero { min-height: 0; padding-bottom: 16px; }
 .finish-selector button { width: 32px; height: 32px; padding: 0; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .finish-selector span { width: 16px; height: 16px; margin: 0; flex-shrink: 0; }
 @media (max-width: 700px) {
+  .header .brand { flex-basis: 190px; }
+  .header .brand-logo { width: 190px; }
   .brand { font-size: 24px; gap: 5px; letter-spacing: -1.2px; }
   .brand-icon { width: 25px; }
   .brand-icon svg { width: 25px; height: 25px; }
   .brand-nfc { font-size: 8px; }
 }
 @media (max-width: 380px) {
+  .header .brand { flex-basis: 170px; }
+  .header .brand-logo { width: 170px; }
   .header-inner { gap: 8px; }
   .header .brand { font-size: 21px; }
   .header-contact { font-size: 11px; padding-inline: 9px; }

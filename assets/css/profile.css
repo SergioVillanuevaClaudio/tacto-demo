@@ -79,6 +79,7 @@ h1 > span:first-child { display: block; }
 
 .profile-footer { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 24px 4px; }
 .footer-brand { display: flex; align-items: center; gap: 6px; font-size: .875rem; font-weight: 650; }
+.profile-brand-logo { display: block; width: 148px; height: auto; }
 .footer-brand svg { width: 19px; height: 19px; margin-right: 2px; color: #687b52; }
 .footer-brand > span { font-size: .75rem; color: var(--muted); font-weight: 500; }
 .share-profile { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 6px 0 6px 8px; border: 0; background: none; color: var(--muted); cursor: pointer; font-size: .875rem; }
