@@ -3912,7 +3912,7 @@ body[data-page="inicio"] .hero { min-height: 0; padding-bottom: 16px; }
 .design-audiences h2 { font-size: 30px; }
 .design-audiences p:not(.eyebrow) { margin-block: 20px 25px; font-size: 16px; line-height: 1.8; }
 .design-audiences a { margin-top: auto; font-size: 15px; font-weight: 650; text-decoration: underline; text-underline-offset: 4px; }
-@media (max-width: 1100px) {
+@media (max-width: 1200px) {
   .desktop-nav { display: none; }
   .header-contact { margin-left: auto; }
   .menu-toggle { display: block; }
@@ -3923,3 +3923,5 @@ body[data-page="inicio"] .hero { min-height: 0; padding-bottom: 16px; }
   .design-audiences { grid-template-columns: minmax(0,1fr); gap: 20px; padding-block: 35px 55px; }
   .design-audiences article { padding: 27px; }
 }
+
+.personal-page-link { display: inline-block; font-size: 14px; font-weight: 650; color: #536d35; text-decoration: underline; text-underline-offset: 4px; margin-block: 0 16px; }
