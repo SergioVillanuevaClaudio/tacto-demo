@@ -7,6 +7,7 @@
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const packPrices = JSON.parse($('#catalog-pricing').textContent);
+  const biographyPrices = JSON.parse($('#biography-pricing').textContent);
   const money = value => new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', minimumFractionDigits: Number.isInteger(value) ? 0 : 2, maximumFractionDigits: 2 }).format(value);
   const icon = (name, className = 'icon') => `<svg class="${className}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
   const models = [
@@ -15,7 +16,7 @@
     { id: 'tiktok', name: 'TikTok', category: 'social', label: 'Redes sociales', headline: 'Tu próximo<br>descubrimiento.', micro: 'DALE AL PLAY A TU NEGOCIO', bottom: 'Encuéntranos en TikTok', theme: 'tiktok', description: 'Abre tu perfil y da protagonismo a tus vídeos y a tu contenido.', detail: 'Haz que tus clientes lleguen a tu perfil de TikTok desde el mostrador, una visita o una conversación. Tú eliges la cuenta que abre la tarjeta.', note: 'El perfil se abrirá según la configuración del teléfono y las opciones de la plataforma.' },
     { id: 'linkedin', name: 'LinkedIn', category: 'social', label: 'Contacto profesional', headline: 'Las buenas<br>conexiones.', micro: 'SIGAMOS LA CONVERSACIÓN', bottom: 'Conecta en LinkedIn', theme: 'linkedin', description: 'Comparte tu perfil profesional en reuniones, visitas y eventos.', detail: 'Presenta tu perfil personal o la página de tu empresa sin dictar nombres ni buscar cuentas. La conexión profesional continúa desde el móvil de la otra persona.', note: 'Necesitaremos la dirección de tu perfil o página de LinkedIn. No envía invitaciones automáticamente.' },
     { id: 'whatsapp', name: 'WhatsApp', category: 'contact', label: 'Conversación directa', headline: 'Hablemos<br>por WhatsApp.', micro: 'DE UN TOQUE A UNA CONVERSACIÓN', bottom: 'Tu negocio, más cerca', theme: 'whatsapp', description: 'Facilita el acceso a un chat para consultas, citas o información.', detail: 'La tarjeta abre un enlace a tu WhatsApp. Podemos preparar un texto inicial para que el cliente tenga una forma sencilla de empezar la conversación.', note: 'El visitante debe tener acceso a WhatsApp y confirmar el envío de cualquier mensaje.' },
-    { id: 'links', name: 'Varios enlaces', category: 'contact', label: 'Todo en un lugar', headline: 'Todo lo tuyo.<br>En un toque.', micro: 'UNA TARJETA, VARIAS POSIBILIDADES', bottom: 'Descubre nuestro mundo', theme: 'links', description: 'Reúne tus redes, ubicación y contacto en una página de enlaces.', detail: 'La tarjeta abre una página con varios destinos para que el visitante elija: redes, correo, ubicación o reseñas. Podemos configurar el acceso a una página de enlaces como Linktree.', note: 'El chip abre un único enlace a esa página. Sus funciones y posibles cuotas dependen de la plataforma elegida y se acuerdan contigo.' },
+    { id: 'links', name: 'Varios enlaces', category: 'contact', label: 'Todo en un lugar', headline: 'Todo lo tuyo.<br>En un toque.', micro: 'UNA TARJETA, VARIAS POSIBILIDADES', bottom: 'Descubre nuestro mundo', theme: 'links', description: 'Reúne tus redes, ubicación y contacto en una página de enlaces.', detail: 'La tarjeta abre una página con varios destinos para que el visitante elija: redes, correo, ubicación o reseñas. Podemos configurar una página que ya tengas o crear tu biografía con uno de nuestros estilos.', note: 'El chip abre un único enlace a esa página. Sus funciones y posibles cuotas dependen de la plataforma elegida y se acuerdan contigo.' },
     { id: 'reservas', name: 'Reservas y citas', category: 'business', label: 'Tu próxima cita', headline: 'Tu próxima cita.<br>A un toque.', micro: 'RESERVA TU MOMENTO', bottom: 'Reservas y citas', theme: 'reservas', description: 'Acerca tu agenda a tus clientes: peluquería, barbería, estética o cualquier servicio con cita.', detail: 'La tarjeta abre tu página de reservas o el contacto para pedir cita. Desde su móvil, el cliente puede consultar las opciones y continuar con la reserva en el sistema que ya utilices.', note: 'Configuramos el enlace a tu agenda, web o WhatsApp. La gestión de horarios y la confirmación de citas corresponden a ese servicio; sus condiciones se revisan contigo.' },
     { id: 'carta', name: 'Carta digital', category: 'business', label: 'Hostelería', headline: 'La carta.<br>En tu móvil.', micro: 'SABOREA LO QUE VIENE', bottom: 'Carta digital', theme: 'carta', description: 'Tu carta de comidas y bebidas al alcance de un gesto. Para bares, restaurantes y cafeterías.', detail: 'La tarjeta abre la carta de tu negocio en una web o en un PDF publicado. Tus clientes pueden explorar platos, bebidas y precios desde su propio móvil, tanto en la mesa como en la barra.', note: 'Necesitaremos un enlace accesible a tu carta. Si mantienes la misma dirección al actualizarla, la tarjeta seguirá abriendo ese destino. El diseño o alojamiento de la carta se presupuesta aparte si lo necesitas.' }
   ];
@@ -54,7 +55,7 @@
   function renderCatalog(filter = 'all') {
     if (!$('#product-grid')) return;
     const visible = models.filter(model => filter === 'all' || model.category === filter);
-    $('#product-grid').innerHTML = visible.map(model => `<article class="product" data-model="${model.id}"><button class="product-art art-${model.id}${model.category === 'personal' ? ' art-personal' : ''}" data-details="${model.id}" aria-label="Ver detalles de ${model.name}">${cardMarkup(model, finishes.get(model.id))}</button><div class="product-kicker"><span>${model.label}</span><span>${model.category === 'personal' ? 'Tu presentación digital' : 'Modelo estándar'}</span></div><h3><button class="product-title" data-details="${model.id}">${model.name}</button></h3><p class="product-description">${model.description}</p>${model.category === 'personal' ? '<a class="personal-page-link" href="' + personalPagesPath + '">Ver modelos de página personal</a>' : ''}<div class="product-price"><strong>${money(packPrices[1])}</strong><span>1 tarjeta · <a href="#packs">Ver packs</a></span></div><div class="product-actions${model.category === 'personal' ? ' personal-product-actions' : ''}"><div class="product-links"><button class="product-details" data-details="${model.id}" aria-label="Ver ficha de ${model.name}">Ver detalles</button><button class="product-consult" data-consult="${model.id}" aria-label="Consultar el modelo ${model.name}">Consultar</button></div>${model.category === 'personal' ? personalColorControls(finishes.get('personal')) : `<div class="finish-selector" role="group" aria-label="Vista de ${model.name}"><button data-finish="white" aria-label="Ver ${model.name} en claro" aria-pressed="${finishes.get(model.id) === 'white'}"><span class="finish-light"></span></button><button data-finish="black" aria-label="Ver ${model.name} en negro" aria-pressed="${finishes.get(model.id) === 'black'}"><span class="finish-dark"></span></button></div>`}</div></article>`).join('');
+    $('#product-grid').innerHTML = visible.map(model => `<article class="product" data-model="${model.id}"><button class="product-art art-${model.id}${model.category === 'personal' ? ' art-personal' : ''}" data-details="${model.id}" aria-label="Ver detalles de ${model.name}">${cardMarkup(model, finishes.get(model.id))}</button><div class="product-kicker"><span>${model.label}</span><span>${model.category === 'personal' ? 'Tu presentación digital' : 'Modelo estándar'}</span></div><h3><button class="product-title" data-details="${model.id}">${model.name}</button></h3><p class="product-description">${model.description}</p>${model.category === 'personal' || model.id === 'links' ? '<a class="personal-page-link" href="' + personalPagesPath + '">Ver modelos de página personal</a>' : ''}<div class="product-price"><strong>${money(packPrices[1])}</strong><span>1 tarjeta · <a href="#packs">Ver packs</a></span></div><div class="product-actions${model.category === 'personal' ? ' personal-product-actions' : ''}"><div class="product-links"><button class="product-details" data-details="${model.id}" aria-label="Ver ficha de ${model.name}">Ver detalles</button><button class="product-consult" data-consult="${model.id}" aria-label="Consultar el modelo ${model.name}">Consultar</button></div>${model.category === 'personal' ? personalColorControls(finishes.get('personal')) : `<div class="finish-selector" role="group" aria-label="Vista de ${model.name}"><button data-finish="white" aria-label="Ver ${model.name} en claro" aria-pressed="${finishes.get(model.id) === 'white'}"><span class="finish-light"></span></button><button data-finish="black" aria-label="Ver ${model.name} en negro" aria-pressed="${finishes.get(model.id) === 'black'}"><span class="finish-dark"></span></button></div>`}</div></article>`).join('');
     $('#catalog-count').textContent = `${visible.length} ${visible.length === 1 ? 'modelo para explorar' : 'modelos para explorar'}`;
   }
 
@@ -117,6 +118,12 @@
     });
   });
   function updateDialogArt(finish) {
+    finishes.set(activeModel.id, finish);
+    const article = $(`.product[data-model="${activeModel.id}"]`);
+    if (article) {
+      $('.product-art', article).innerHTML = cardMarkup(activeModel, finish);
+      $$('[data-finish]', article).forEach(button => button.setAttribute('aria-pressed', String(button.dataset.finish === finish)));
+    }
     const art = $('#dialog-art');
     art.className = `dialog-art art-${activeModel.id}${activeModel.category === 'personal' ? ' art-personal' : ''}`;
     art.innerHTML = cardMarkup(activeModel, finish);
@@ -128,7 +135,7 @@
     $('#dialog-title').textContent = activeModel.name;
     $('#dialog-category').textContent = activeModel.label;
     $('#dialog-description').textContent = activeModel.detail;
-    $('#dialog-page-examples').hidden = activeModel.category !== 'personal';
+    $('#dialog-page-examples').hidden = activeModel.category !== 'personal' && activeModel.id !== 'links';
     $('#dialog-note').textContent = activeModel.note;
     $('.detail-finish').hidden = activeModel.category === 'personal';
     $('#dialog-personal-options').hidden = activeModel.category !== 'personal';
@@ -156,6 +163,12 @@
     if (!$('#inquiry-form')) return;
     const collection = isCollectionInquiry() || $('#inquiry-model').value === 'Tarjeta personal + página de enlaces';
     const quantity = $('#inquiry-pack').value;
+    const bundle = $('#inquiry-model').value === 'Tarjeta personal + página de enlaces';
+    for (const option of $('#inquiry-pack').options) {
+      if (!Object.hasOwn(packPrices, option.value)) continue;
+      const label = option.value === '1' ? '1 tarjeta' : `${option.value} tarjetas`;
+      option.textContent = bundle ? option.value === '1' ? `${label} + biografía · ${money(biographyPrices.cardAndPage)}` : `${label} + biografía · a confirmar` : `${label} · ${money(packPrices[option.value])}`;
+    }
     $('#inquiry-pack-field').hidden = !collection;
     $('#inquiry-pack-summary').textContent = !collection
       ? 'Cuéntanos tu idea y te preparamos un presupuesto a medida.'
@@ -164,10 +177,10 @@
         : 'Indica la cantidad y los modelos en tu idea. Te proponemos un pack para ese pedido.';
     if (isPageInquiry()) {
       $('#inquiry-pack-summary').textContent = collection
-        ? Object.hasOwn(packPrices, quantity)
-          ? `Tarjetas: ${quantity} · ${money(packPrices[quantity])} en total. Creación de la página personal: presupuesto aparte.`
-          : 'Cantidad de tarjetas a concretar. Creación de la página personal: presupuesto aparte.'
-        : 'Creación, adaptación y publicación de tu página personal, bajo presupuesto.';
+        ? quantity === '1'
+          ? `Tarjeta + creación de biografía: ${money(biographyPrices.cardAndPage)}. Incluye una tarjeta y una página adaptada. Publicación a acordar.`
+          : `El pack de ${money(biographyPrices.cardAndPage)} incluye una tarjeta y una página. Para la cantidad elegida te confirmamos el presupuesto conjunto.`
+        : `Creación de tu biografía: ${money(biographyPrices.page)}. Adaptación de una plantilla, hasta ${biographyPrices.maxLinks} enlaces y una ronda de correcciones. Publicación a acordar.`;
     }
     const examples = {
       '2': 'Por ejemplo: 1 de Google Reseñas y 1 de Instagram. Cuéntanos los enlaces y colores que necesitas…',
@@ -184,6 +197,7 @@
       const id = models.find(model => model.name === value)?.id || (custom ? 'personalizada' : 'otro');
       const params = new URLSearchParams({ modelo: id });
       if (id === 'personal') params.set('color', finishes.get('personal'));
+      else if (models.some(model => model.id === id)) params.set('acabado', finishes.get(id));
       if (custom) {
         const person = $('#personal-name')?.value.trim();
         const business = $('#business-name')?.value.trim();
@@ -309,13 +323,16 @@
     if (!name || !idea) { $('#inquiry-status').textContent = 'Escribe tu nombre y tu idea antes de continuar.'; return; }
     const company = $('#inquiry-company').value.trim();
     const color = $('#inquiry-model').value === 'Tarjeta personal' ? personalColors[$('#inquiry-personal-color').value]?.label : '';
+    const finish = !$('#inquiry-finish-field').hidden ? $('#inquiry-finish').selectedOptions[0].textContent : '';
     const quantity = $('#inquiry-pack').value;
     const pack = (isCollectionInquiry() || $('#inquiry-model').value === 'Tarjeta personal + página de enlaces') ? Object.hasOwn(packPrices, quantity)
-      ? `\nCantidad: ${quantity === '1' ? '1 tarjeta' : `${quantity} tarjetas`}.\nPrecio del pack: ${money(packPrices[quantity])}.\nModelos combinables, con entrega conjunta en mano.`
+      ? `\nCantidad: ${quantity === '1' ? '1 tarjeta' : `${quantity} tarjetas`}.${isPageInquiry() && quantity === '1' ? '' : `\nPrecio de las tarjetas: ${money(packPrices[quantity])}.`}\nModelos combinables, con entrega conjunta en mano.`
       : '\nCantidad: otra cantidad, detallada en mi idea.' : '';
-    const pageBudget = isPageInquiry() ? `\nCreación de la página personal: bajo presupuesto${$('#inquiry-model').value === 'Tarjeta personal + página de enlaces' ? ' aparte de las tarjetas' : ''}.` : '';
+    const pageBudget = !isPageInquiry() ? '' : $('#inquiry-model').value === 'Tarjeta personal + página de enlaces'
+      ? quantity === '1' ? `\nTarjeta + creación de biografía: ${money(biographyPrices.cardAndPage)}.` : `\nEl pack de ${money(biographyPrices.cardAndPage)} incluye una tarjeta y una página; presupuesto conjunto para esta cantidad a confirmar.`
+      : `\nCreación de biografía: ${money(biographyPrices.page)}.`;
     const ending = isPageInquiry() ? 'Me gustaría concretar el diseño de la página, los contenidos, su publicación y el presupuesto.' : 'Me gustaría concretar los modelos, los enlaces y la entrega en mano.';
-    const text = `Hola, soy ${name}.${company ? `\nEmpresa: ${company}.` : ''}\n\nMe interesa: ${$('#inquiry-model').value}.${color ? `\nColor: ${color}.` : ''}${pack}${pageBudget}\n\n${idea}\n\n${ending}`;
+    const text = `Hola, soy ${name}.${company ? `\nEmpresa: ${company}.` : ''}\n\nMe interesa: ${$('#inquiry-model').value}.${color ? `\nColor: ${color}.` : ''}${finish ? `\nAcabado: ${finish}.` : ''}${pack}${pageBudget}\n\n${idea}\n\n${ending}`;
     $('#inquiry-text').value = text;
     $('#inquiry-result').hidden = false;
     $('#inquiry-status').textContent = 'Tu consulta está lista para copiar.';
@@ -332,15 +349,19 @@
   if ($('#inquiry-form')) {
     const params = new URLSearchParams(window.location.hash.slice(1));
     const legacy = { 'personal-esencial': 'white', 'personal-elegante': 'graphite', 'personal-creativa': 'white' };
-    const model = models.find(item => item.id === (legacy[params.get('modelo')] ? 'personal' : params.get('modelo')));
+    const model = models.find(item => item.id === (Object.hasOwn(legacy, params.get('modelo')) ? 'personal' : params.get('modelo')));
     if (model) $('#inquiry-model').value = model.name;
     if (params.get('modelo') === 'mixto') $('#inquiry-model').value = 'Combinar varios modelos';
     const requestedPack = params.get('pack');
     if (Object.hasOwn(packPrices, requestedPack) || requestedPack === 'other') $('#inquiry-pack').value = requestedPack;
     $('#inquiry-personal-color').innerHTML = Object.entries(personalColors).map(([id, color]) => `<option value="${id}">${color.label}</option>`).join('');
-    const requestedColor = params.get('color') || legacy[params.get('modelo')];
-    if (personalColors[requestedColor]) $('#inquiry-personal-color').value = requestedColor;
-    const updateColorField = () => { $('#inquiry-personal-color-field').hidden = $('#inquiry-model').value !== 'Tarjeta personal'; };
+    const requestedColor = params.get('color') || (Object.hasOwn(legacy, params.get('modelo')) ? legacy[params.get('modelo')] : 'white');
+    if (Object.hasOwn(personalColors, requestedColor)) $('#inquiry-personal-color').value = requestedColor;
+    if (['white', 'black'].includes(params.get('acabado'))) $('#inquiry-finish').value = params.get('acabado');
+    const updateColorField = () => {
+      $('#inquiry-personal-color-field').hidden = $('#inquiry-model').value !== 'Tarjeta personal';
+      $('#inquiry-finish-field').hidden = !models.some(item => item.name === $('#inquiry-model').value && item.category !== 'personal');
+    };
     $('#inquiry-model').addEventListener('change', updateColorField);
     $('#inquiry-model').addEventListener('change', updateInquiryPricing);
     $('#inquiry-pack').addEventListener('change', updateInquiryPricing);
@@ -351,7 +372,7 @@
       const person = (params.get('persona') || '').trim().slice(0, 48);
       // "nombre" contenía la empresa en las demos anteriores; mantener esos enlaces.
       const business = (params.get('empresa') || params.get('nombre') || '').trim().slice(0, 48);
-      const color = palette[params.get('color')]?.[2];
+      const color = Object.hasOwn(palette, params.get('color')) ? palette[params.get('color')][2] : '';
       $('#inquiry-name').value = person;
       $('#inquiry-company').value = business;
       $('#inquiry-message').value = `Me interesa una tarjeta con diseño personalizado${business ? ` para ${business}` : ''}.${color ? ` Me gusta el estilo en ${color}.` : ''}`;
@@ -366,6 +387,7 @@
       const bio = (params.get('presentacion') || '').trim().slice(0, 100);
       $('#inquiry-message').value = ['Me interesa crear una página personal de enlaces.', style ? `Estilo: ${style}.` : '', displayName ? `Nombre o marca visible: ${displayName}.` : '', bio ? `Presentación: ${bio}` : '', accent ? `Color de la página: ${accent}.` : '', channels.length ? `Enlaces: ${channels.join(', ')}.` : '', params.get('modelo') === 'tarjeta-pagina' ? 'También necesito una tarjeta NFC.' : 'Quiero consultar la creación de la página.'].filter(Boolean).join('\n');
     }
+    updateColorField();
     updateInquiryPricing();
   }
   selectCatalogFilter(location.hash.slice(1));

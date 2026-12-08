@@ -9,6 +9,8 @@
   const cardInput = document.querySelector('#page-include-card');
   const dialog = document.querySelector('#full-page-example');
   const contactPath = document.body.dataset.static === 'true' ? 'contacto.html' : 'contacto.php';
+  const pricing = JSON.parse(document.querySelector('#biography-pricing').textContent);
+  const formatPrice = value => new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(value);
   const requested = new URLSearchParams(location.hash.slice(1)).get('estilo');
   let style = Object.hasOwn(styles, requested) ? requested : 'esencial';
   let accent = 'lima';
@@ -35,6 +37,7 @@
     const params = new URLSearchParams({ modelo: cardInput.checked ? 'tarjeta-pagina' : 'pagina-personal', estilo: style, acento: accent, enlaces: channels.join(',') });
     if (nameInput.value.trim()) params.set('persona', nameInput.value.trim());
     if (bioInput.value.trim()) params.set('presentacion', bioInput.value.trim());
+    document.querySelector('#page-service-price').textContent = cardInput.checked ? `Tarjeta + biografía: ${formatPrice(pricing.cardAndPage)}.` : `Creación de la biografía: ${formatPrice(pricing.page)}.`;
     document.querySelector('#page-design-consult').href = `${contactPath}#${params}`;
   }
 

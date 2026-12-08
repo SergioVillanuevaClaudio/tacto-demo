@@ -1,0 +1,26 @@
+.pricing-intro { padding-block: 36px 62px; }
+.pricing-intro h1 { max-width: 1000px; font-size: clamp(38px, 5vw, 70px); line-height: 1.08; letter-spacing: -.055em; }
+.pricing-intro > p:last-child { max-width: 700px; margin-top: 26px; font-size: 19px; line-height: 1.75; color: var(--muted); }
+.pricing-services, .pricing-collection { padding-bottom: 70px; scroll-margin-top: 100px; }
+.pricing-service-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.pricing-service-card { padding: clamp(25px, 3vw, 44px); border: 1px solid #dfe5dc; border-radius: 22px; background: #f7f8f4; }
+.pricing-service-featured { background: #edf5dc; border-color: #c9dba4; }
+.pricing-service-card h3 { margin-top: 16px; font-size: 30px; letter-spacing: -.04em; }
+.service-price { font-size: 56px; font-weight: 650; letter-spacing: -.05em; margin: 20px 0; }
+.service-price span { display: block; font-size: 14px; font-weight: 450; letter-spacing: 0; margin-top: 8px; }
+.pricing-service-card > p:not(.service-price) { line-height: 1.75; max-width: 420px; margin-bottom: 28px; color: #53605a; }
+.pricing-scope { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 40px; margin-top: 32px; padding: 28px 0; border-bottom: 1px solid #e0e5de; }
+.pricing-scope h3 { font-size: 20px; margin-bottom: 16px; }
+.pricing-scope p, .pricing-scope li, .pricing-caption { line-height: 1.8; color: #617068; }
+.pricing-scope ul { padding-left: 20px; }
+.pricing-scope li + li { margin-top: 6px; }
+.pricing-scope p + p { margin-top: 12px; }
+.pricing-pack-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; }
+.pricing-pack-grid article { padding: 25px; border: 1px solid #e0e5de; border-radius: 16px; }
+.pricing-pack-grid h3 { font-size: 19px; }
+.pricing-pack-grid strong { display: block; font-size: 40px; margin: 12px 0 6px; }
+.pricing-pack-grid span { display: block; color: #617068; font-size: 13px; }
+.pricing-pack-grid a { margin-top: 24px; font-size: 14px; }
+.pricing-caption { max-width: 850px; margin-block: 24px; }
+@media (max-width: 800px) { .pricing-pack-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 600px) { .pricing-intro { padding-bottom: 40px; } .pricing-service-grid, .pricing-scope { grid-template-columns: minmax(0,1fr); gap: 20px; } .pricing-pack-grid article { padding: 20px; } .pricing-services .section-heading { align-items: flex-start; } }
